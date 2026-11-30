@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-11-30T06:21:40+00:00",
+  "updatedAt": "2026-11-30T08:51:29+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "두류동내과 갱년기 증상과 건강검진, 어떤 검사를 받을까요? 여성·남성 갱년기, 골밀도, 검진 항목 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224498351955",
+      "date": "2026-11-30",
+      "cat": "건강검진·영상·혈액·소변·갱년",
+      "thumb": "assets/blog-thumbs/224498351955-af573129.webp"
+    },
     {
       "title": "성당동내과 신경계 증상, 어떤 질환을 의심할까요? 두통·어지럼·손발저림·치매·류마티스 구별과 검사 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224498293297",
@@ -100,13 +107,6 @@
       "date": "2026-10-30",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224459048240-de5273f6.webp"
-    },
-    {
-      "title": "성당동내과 아침에 찬바람 맞으면 가슴이 답답한데 심장 문제일까요? 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224456913521",
-      "date": "2026-10-28",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224456913521-f1e6680c.webp"
     }
   ]
 }
