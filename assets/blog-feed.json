@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-11-30T04:28:03+00:00",
+  "updatedAt": "2026-11-30T06:21:40+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "성당동내과 신경계 증상, 어떤 질환을 의심할까요? 두통·어지럼·손발저림·치매·류마티스 구별과 검사 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224498293297",
+      "date": "2026-11-30",
+      "cat": "신경계",
+      "thumb": "assets/blog-thumbs/224498293297-55b5327d.webp"
+    },
     {
       "title": "감삼동내과 호흡기 진료는 어떤 질환을 다룰까요? 기침·숨참 원인별 질환과 폐기능검사 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224488789706",
@@ -100,13 +107,6 @@
       "date": "2026-10-28",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224456913521-f1e6680c.webp"
-    },
-    {
-      "title": "달서구내과 가을만 되면 온몸이 가려운데 피부 건조 때문일까요? 전신 가려움 원인 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224455371041",
-      "date": "2026-10-27",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224455371041-6fa19d8f.webp"
     }
   ]
 }
