@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-07T04:19:47+00:00",
+  "updatedAt": "2026-12-07T06:20:45+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "죽전동내과 빈혈은 아니라는데 페리틴이 낮으면 철분제 먹어야 하나요? 남성·폐경 여성은 출혈 확인부터 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224507156255",
+      "date": "2026-12-07",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224507156255-ca3518ae.webp"
+    },
     {
       "title": "내당동내과 가만히 있어도 두근거리는데 갑상선 기능항진증일까요? 잘 먹는데 살이 빠질 때 TSH 검사 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224504069337",
@@ -100,13 +107,6 @@
       "date": "2026-11-09",
       "cat": "소화기",
       "thumb": "assets/blog-thumbs/224470459975-033f8a6f.webp"
-    },
-    {
-      "title": "감삼동내과 독감 진단받았는데 타미플루를 꼭 먹어야 하나요? 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224463748719",
-      "date": "2026-11-03",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224463748719-5f152460.webp"
     }
   ]
 }
