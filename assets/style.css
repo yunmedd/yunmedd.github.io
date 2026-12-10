@@ -1056,3 +1056,12 @@ body{background:var(--paper)}
 .aside-card .insta-i{width:20px;height:20px;border-radius:6px;margin-right:2px}
 .soon-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:200;max-width:min(92vw,420px);padding:12px 18px;border-radius:14px;background:var(--g800);color:#fff;font-size:14.5px;line-height:1.5;box-shadow:var(--sh-2);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .soon-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* v1.10 푸터 공식 채널 아이콘 */
+.foot-sns{display:flex;gap:10px;margin:2px 0 10px}
+.foot-grid .foot-sns .sns-btn{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:background .2s,transform .2s,border-color .2s}
+.foot-grid .foot-sns .sns-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.foot-grid .foot-sns .sns-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.foot-sns .naver-b,.foot-sns .insta-i{width:26px;height:26px;border-radius:8px}
+.foot-sns .naver-b{font-size:15px;line-height:26px}
+.foot-sns .insta-i svg{width:17px;height:17px}
