@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-10T06:53:05+00:00",
+  "updatedAt": "2026-12-10T09:17:10+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "성당동내과 분변잠혈검사 양성이면 대장내시경 꼭 받아야 하나요? 다음 해 1월 말까지 이어지는 2차 검사 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224511364206",
+      "date": "2026-12-10",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224511364206-fc857250.webp"
+    },
     {
       "title": "죽전동내과 빈혈은 아니라는데 페리틴이 낮으면 철분제 먹어야 하나요? 남성·폐경 여성은 출혈 확인부터 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224507156255",
@@ -100,13 +107,6 @@
       "date": "2026-11-10",
       "cat": "소화기",
       "thumb": "assets/blog-thumbs/224471700998-0b9cd1eb.webp"
-    },
-    {
-      "title": "[소화기 진료-1] 속쓰림·복통이 반복된다면? 소화기 진료에서 확인하는 증상과 검사",
-      "url": "https://blog.naver.com/yunmedd/224470459975",
-      "date": "2026-11-09",
-      "cat": "소화기",
-      "thumb": "assets/blog-thumbs/224470459975-033f8a6f.webp"
     }
   ]
 }
