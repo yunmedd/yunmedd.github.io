@@ -1065,3 +1065,15 @@ body{background:var(--paper)}
 .foot-sns .naver-b,.foot-sns .insta-i{width:26px;height:26px;border-radius:8px}
 .foot-sns .naver-b{font-size:15px;line-height:26px}
 .foot-sns .insta-i svg{width:17px;height:17px}
+
+/* v1.11 모바일 하단 빠른 메뉴 — 칸 수 자동(인스타 포함 5칸), 짧은 진료 상태 */
+@media (max-width:980px){
+  .mbar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .mbar>a,.mbar>button{min-width:0}
+  .mbar a span,.mbar button span{white-space:nowrap}
+  .mbar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:16px;color:rgba(255,255,255,.8);font-size:12px;font-weight:600}
+  .mbar button:active{background:rgba(255,255,255,.1)}
+  .mbar .insta-i{width:22px;height:22px;border-radius:7px}
+  .mbar .insta-i svg{width:15px;height:15px}
+}
+@media (max-width:360px){.mbar a,.mbar button{font-size:11px;letter-spacing:-.02em}}

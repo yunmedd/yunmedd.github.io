@@ -48,21 +48,22 @@
     return '';
   }
   function status() {
-    var n = seoulNow(), hol = HOLIDAYS[seoulDate(0)], s = hol ? [] : HOURS[n.day], st = { cls: 'is-closed', text: '', short: '', today: '' };
-    if (hol) { st.cls = 'is-closed is-holiday'; st.today = '휴진'; st.text = hol + ' 휴진 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = '공휴일 휴진'; return st; }
+    var n = seoulNow(), hol = HOLIDAYS[seoulDate(0)], s = hol ? [] : HOURS[n.day], st = { cls: 'is-closed', text: '', short: '', mini: '', today: '' };   // mini: 모바일 하단 메뉴용 짧은 표기(v1.11)
+    if (hol) { st.cls = 'is-closed is-holiday'; st.today = '휴진'; st.text = hol + ' 휴진 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = '공휴일 휴진'; st.mini = '휴진'; return st; }
     if (s.length) st.today = fmt(s[0][0]) + ' – ' + fmt(s[s.length - 1][1]); else st.today = '휴진';
     for (var i = 0; i < s.length; i++) {
       if (n.min >= s[i][0] && n.min < s[i][1]) {
         st.cls = 'is-open';
         st.text = '지금 진료 중 · ' + fmt(s[i][1]) + (i === 0 && s.length > 1 ? ' 점심시간' : ' 진료 마감');
-        st.short = '진료 중';
+        st.short = '진료 중'; st.mini = '진료 중';
         return st;
       }
     }
     if (s.length > 1 && n.min >= s[0][1] && n.min < s[1][0]) {
-      st.cls = 'is-break'; st.text = '점심시간 · ' + fmt(s[1][0]) + ' 진료 재개'; st.short = '점심시간'; return st;
+      st.cls = 'is-break'; st.text = '점심시간 · ' + fmt(s[1][0]) + ' 진료 재개'; st.short = '점심시간'; st.mini = '점심시간'; return st;
     }
     st.text = '진료 시간 외 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = '진료 시간 외';
+    st.mini = !s.length ? '휴진' : n.min < s[0][0] ? '진료 전' : '진료 마감';
     return st;
   }
   function paintStatus() {
@@ -73,6 +74,7 @@
     });
     $$('[data-today-hours]').forEach(function (el) { el.textContent = st.today; });
     $$('[data-status-short]').forEach(function (el) { el.textContent = st.short; });
+    $$('[data-status-mini]').forEach(function (el) { el.textContent = st.mini; });
     $$('.hrow[data-days]').forEach(function (r) {
       r.classList.toggle('today', r.getAttribute('data-days').split(',').indexOf(DAYKEY[n.day]) > -1);
     });
