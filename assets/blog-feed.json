@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-14T05:55:13+00:00",
+  "updatedAt": "2026-12-14T08:23:57+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "두류동내과 술 마신 다음 날 속쓰림, 해장으로 버텨도 될까요? 왼쪽으로 누워 자면 덜 올라오는 이유 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224515669479",
+      "date": "2026-12-14",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224515669479-a377e9c4.webp"
+    },
     {
       "title": "성당동내과 분변잠혈검사 양성이면 대장내시경 꼭 받아야 하나요? 다음 해 1월 말까지 이어지는 2차 검사 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224511364206",
@@ -100,13 +107,6 @@
       "date": "2026-11-10",
       "cat": "순환기",
       "thumb": "assets/blog-thumbs/224471738519-7eee87ec.webp"
-    },
-    {
-      "title": "[소화기 진료-2] 두류동내과 소화기 진료는 어떤 질환을 다룰까요? 대표 질환 6가지와 진단 방법 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224471700998",
-      "date": "2026-11-10",
-      "cat": "소화기",
-      "thumb": "assets/blog-thumbs/224471700998-0b9cd1eb.webp"
     }
   ]
 }
