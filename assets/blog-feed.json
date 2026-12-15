@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-15T06:42:55+00:00",
+  "updatedAt": "2026-12-15T09:04:56+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "감삼동내과 노로바이러스 나으면 바로 출근·등원해도 되나요? 증상이 멈춘 시각부터 48시간 세는 법 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224517180838",
+      "date": "2026-12-15",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224517180838-fa0a93a1.webp"
+    },
     {
       "title": "두류동내과 술 마신 다음 날 속쓰림, 해장으로 버텨도 될까요? 왼쪽으로 누워 자면 덜 올라오는 이유 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224515669479",
@@ -100,13 +107,6 @@
       "date": "2026-11-16",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224479100867-d1c8c81a.webp"
-    },
-    {
-      "title": "[순환기 진료] 감삼동내과 심장과 혈관에는 어떤 질환이 생길까요? 순환기 관련 진료안내 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224471738519",
-      "date": "2026-11-10",
-      "cat": "순환기",
-      "thumb": "assets/blog-thumbs/224471738519-7eee87ec.webp"
     }
   ]
 }
