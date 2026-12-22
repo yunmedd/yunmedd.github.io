@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-22T03:52:06+00:00",
+  "updatedAt": "2026-12-22T11:26:42+00:00",
   "notices": [
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "담낭용종 5mm 나왔는데 수술해야 하나요? 크기별로 다시 볼 시기 두류동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224526703784",
+      "date": "2026-12-22",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224526703784-0b09b94f.webp"
+    },
     {
       "title": "감삼동내과 노로바이러스 나으면 바로 출근·등원해도 되나요? 증상이 멈춘 시각부터 48시간 세는 법 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224517180838",
@@ -100,13 +107,6 @@
       "date": "2026-11-16",
       "cat": "소화기",
       "thumb": "assets/blog-thumbs/224479132954-21d284f6.webp"
-    },
-    {
-      "title": "두류동내과 당뇨 초기증상이 없어도 검사를 받아야 하나요? 공복혈당·당화혈색소로 보는 검사 기준 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224479100867",
-      "date": "2026-11-16",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224479100867-d1c8c81a.webp"
     }
   ]
 }
