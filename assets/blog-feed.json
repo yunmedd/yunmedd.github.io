@@ -1,7 +1,12 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-23T07:10:24+00:00",
+  "updatedAt": "2026-12-23T15:44:47+00:00",
   "notices": [
+    {
+      "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224528279395",
+      "date": "2026-12-23"
+    },
     {
       "title": "12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것 두류동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224488651093",
@@ -24,6 +29,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "팔 힘이 잠깐 빠졌다 돌아왔는데 병원에 가야 하나요? 일과성 허혈발작 죽전동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224528197552",
+      "date": "2026-12-23",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224528197552-29e002c2.webp"
+    },
     {
       "title": "담낭용종 5mm 나왔는데 수술해야 하나요? 크기별로 다시 볼 시기 두류동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224526703784",
@@ -100,13 +112,6 @@
       "date": "2026-11-19",
       "cat": "내분비",
       "thumb": "assets/blog-thumbs/224483323463-927f7907.webp"
-    },
-    {
-      "title": "[위내시경] 내당동내과 위내시경 검사 전 금식, 물과 약은 어떻게 해야 할까요? 금식 시각과 약 확인 기준 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224479132954",
-      "date": "2026-11-16",
-      "cat": "소화기",
-      "thumb": "assets/blog-thumbs/224479132954-21d284f6.webp"
     }
   ]
 }
