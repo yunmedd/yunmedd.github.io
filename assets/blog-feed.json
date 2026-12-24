@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-24T10:10:23+00:00",
+  "updatedAt": "2026-12-24T17:41:07+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -29,6 +29,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "기침이 2주 넘게 안 멈추는데 결핵 검사 받아야 하나요? 흉부 X선과 가래 검사 성당동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224529675930",
+      "date": "2026-12-24",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224529675930-e6329222.webp"
+    },
     {
       "title": "팔 힘이 잠깐 빠졌다 돌아왔는데 병원에 가야 하나요? 일과성 허혈발작 죽전동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224528197552",
@@ -105,13 +112,6 @@
       "date": "2026-11-23",
       "cat": "호흡기",
       "thumb": "assets/blog-thumbs/224488789706-5ea62c2b.webp"
-    },
-    {
-      "title": "[내분비 진료] 두류동내과 내분비 진료는 어떤 질환을 다룰까요? 당뇨·갑상선·이상지질혈증 증상과 검사 방법 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224483323463",
-      "date": "2026-11-19",
-      "cat": "내분비",
-      "thumb": "assets/blog-thumbs/224483323463-927f7907.webp"
     }
   ]
 }
