@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-25T03:01:36+00:00",
+  "updatedAt": "2026-12-25T10:19:19+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -29,6 +29,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "한파에 아침 혈압이 올랐는데 혈압약 더 먹어도 되나요? 집에서 일주일 재는 법 내당동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224530674519",
+      "date": "2026-12-25",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224530674519-2f4f301f.webp"
+    },
     {
       "title": "대장내시경 3일 전인데 김밥 먹어도 되나요? 빼야 할 재료와 3일 식단 감삼동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224529677348",
@@ -105,13 +112,6 @@
       "date": "2026-11-30",
       "cat": "건강검진·영상·혈액·갱년·소아",
       "thumb": "assets/blog-thumbs/224498351955-af573129.webp"
-    },
-    {
-      "title": "[신경계 진료] 성당동내과 신경계 증상, 어떤 질환을 의심할까요? 두통·어지럼·손발저림·치매·류마티스 구별과 검사 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224498293297",
-      "date": "2026-11-30",
-      "cat": "신경계",
-      "thumb": "assets/blog-thumbs/224498293297-55b5327d.webp"
     }
   ]
 }
