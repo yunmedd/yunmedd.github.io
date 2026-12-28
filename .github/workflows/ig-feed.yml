@@ -1,0 +1,37 @@
+name: Instagram gallery
+# 인스타그램 최신 릴스 5편을 매일 정적 HTML로 갱신(베이스 엔진 v1.16, clinic.py IG_FEED=True일 때만 배포)
+# 비밀값: IG_TOKEN(필수, 통합 로그인 시스템 사용자 토큰 — 만료 없음), IG_USER_ID(선택). 토큰은 그 병원 저장소에만, 사람이 직접 입력
+on:
+  schedule:
+    - cron: '17 21 * * *'   # 매일 한국시간 06:17 (정시 혼잡 피함)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: ig-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: pip install --quiet "pillow>=11,<13"
+      - name: Update Instagram gallery
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python tools/update_ig_feed.py
+      - name: Commit if changed
+        run: |
+          git add -A -- index.html assets/ig-feed.json $( [ -d assets/ig ] && echo assets/ig )
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh Instagram gallery'
+          git push
