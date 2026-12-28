@@ -1,17 +1,33 @@
-// node tools/test_closures.js — 공지 제목 → 휴진일 추출 점검
+// node tools/test_closures.js — 공지 제목 → 휴진일 추출 점검 (종일은 날짜만, 반일은 날짜:남는 진료)
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const src = fs.readFileSync(path.join(__dirname, '../assets/script.js'), 'utf8');
-const body = src.match(/  function addClosures\(j\) \{[\s\S]*?\r?\n  \}\r?\n/)[0], ymdSrc = src.match(/  function ymd\(d\).*/)[0];
-const run = (title, date) => new Function('title', 'date', 'var HOLIDAYS={},HOURS=[[],[1],[1],[1],[1],[1],[1]];function paintStatus(){}' + ymdSrc + '\n' + body + 'addClosures({notices:[{title:title,date:date}]});return Object.keys(HOLIDAYS).sort().join(" ")')(title, date || '2026-12-23');
-const J = '2027-01-01 2027-01-02';   // 3일은 일요일(정기 휴진)이라 등록하지 않음
+const pick = re => src.match(re)[0];
+const code = pick(/  var AUTO = .*/) + '\n' + pick(/  function slotsOn\(.*/) + '\n' + pick(/  function ymd\(d\).*/) + '\n' + pick(/  function addClosures\(j\) \{[\s\S]*?\r?\n  \}\r?\n/);
+const setup = 'var A=[540,750],P=[840,1080],HOLIDAYS={"2027-01-01":"신정"},HOURS=[[],[A,P],[A,P],[A],[A,P],[A,P],[A]];function paintStatus(){}\n';   // 수·토는 오전만
+const run = (...lists) => new Function('lists', setup + code + 'lists.forEach(function(l){addClosures({notices:l})});return Object.keys(AUTO).sort().map(function(k){return k+(AUTO[k].length?":"+(AUTO[k][0]===A?"오전":"오후"):"")}).join(" ")')(lists);
+const one = (title, date) => [{ title: title, date: date || '2026-12-23' }];
+const J = '2027-01-02';   // 1일은 공휴일, 3일은 일요일(정기 휴진)이라 등록하지 않음
 [
   ['2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과', J],
   ['1월 1~3일 휴진', J], ['1월 1일(금)부터 3일(일)까지 휴진', J], ['1월 1, 2일, 3일 휴진', J],
-  ['12월 31일~1월 2일 휴진', '2026-12-31 2027-01-01 2027-01-02'],
+  ['12월 31일~1월 2일 휴진', '2026-12-31 2027-01-02'],
   ['12월 진료일정안내, 25일 성탄절 휴진과 연휴 전 챙길 것', '2026-11-23', '2026-12-25'],
   ['[휴진] 1월 15일 임시 휴진 안내', '2027-01-15'], ['1월 5일 휴진, 9일 휴진', '2027-01-05 2027-01-09'],
   ['11월 진료안내 대구 윤형진내과', ''], ['1월 진료안내 휴진 없음', ''], ['1월 2일 휴진 취소', ''],
-  ['1월 20일 오후 휴진', ''], ['1월 2일부터 3일간 휴진', ''], ['1월 2일부터 휴진', ''], ['15일 휴진', ''],
+  ['1월 2일부터 3일간 휴진', ''], ['1월 2일부터 휴진', ''], ['15일 휴진', ''],
   ['1월 2일 정상진료, 4일 휴진', '2027-01-04'], ['2월 30일 휴진', ''],
-].forEach(c => { const want = c.pop(); assert.strictEqual(run(...c), want, c[0]); });
+  // 반일 휴진 (1/18 월 · 19 화 · 20 수 · 21 목 · 22 금)
+  ['1월 19일 오후 휴진', '2027-01-19:오전'], ['1월 19일(화) 오전 휴진 안내', '2027-01-19:오후'],
+  ['[휴진] 1월 19일 오후 임시 휴진', '2027-01-19:오전'], ['1월 19일 임시 오후 휴진', '2027-01-19:오전'],
+  ['1월 진료안내, 19일 오후진료 휴진', '2027-01-19:오전'], ['1월 19일 휴진(오후)', '2027-01-19:오전'],
+  ['1월 19일 오전 진료, 오후 휴진', '2027-01-19:오전'], ['1월 19일 오전만 정상진료, 오후는 휴진', '2027-01-19:오전'],
+  ['1월 19일 오전 휴진, 오후 정상진료', '2027-01-19:오후'], ['1월 19일 오전 정상진료 오후 휴진', '2027-01-19:오전'],
+  ['1월 18일~19일 오후 휴진', '2027-01-18:오전 2027-01-19:오전'], ['1월 19일 오후 휴진, 21일 휴진', '2027-01-19:오전 2027-01-21'],
+  ['1월 19일 휴진, 21일 오전 휴진', '2027-01-19 2027-01-21:오후'],
+  ['1월 20일 오후 휴진', ''], ['1월 20일 오전 휴진', '2027-01-20'],   // 수요일은 오전 진료만
+  ['1월 1일 오후 휴진', ''], ['1월 19일 오후 휴진 취소', ''], ['1월 19일 오전 오후 휴진', ''],
+  ['1월 19일 점심 휴진', ''], ['1월 19일 단축진료', ''], ['1월 19일 오후 3시부터 휴진', ''], ['1월 19일 야간 휴진', ''],
+].forEach(c => { const want = c.pop(); assert.strictEqual(run(one(...c)), want, c[0]); });
+assert.strictEqual(run(one('1월 19일 오전 휴진').concat(one('1월 19일 오후 휴진'))), '2027-01-19');   // 나눠 올린 오전 + 오후 = 종일
+assert.strictEqual(run(one('1월 19일 휴진'), one('1월 21일 오후 휴진')), '2027-01-21:오전');   // 제목을 고치면 옛 날짜는 풀림
 console.log('OK');
