@@ -24,7 +24,8 @@
     '2027-03-01': '삼일절', '2027-05-01': '노동절', '2027-05-03': '대체공휴일', '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
     '2027-06-06': '현충일', '2027-07-17': '제헌절', '2027-07-19': '대체공휴일', '2027-08-15': '광복절', '2027-08-16': '대체공휴일',
     '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴', '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
-    '2027-10-09': '한글날', '2027-10-11': '대체공휴일', '2027-12-25': '성탄절', '2027-12-27': '대체공휴일'
+    '2027-10-09': '한글날', '2027-10-11': '대체공휴일', '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
+    '2027-01-02': '임시'   // 1월 진료 공지(224528279395)
   };
   function ymd(d) { return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
   function seoulDate(offsetDays) { var t = new Date(Date.now() + 9 * 3600e3 + (offsetDays || 0) * 864e5); return ymd(t); }
@@ -49,7 +50,7 @@
   }
   function status() {
     var n = seoulNow(), hol = HOLIDAYS[seoulDate(0)], s = hol ? [] : HOURS[n.day], st = { cls: 'is-closed', text: '', short: '', mini: '', today: '' };   // mini: 모바일 하단 메뉴용 짧은 표기(v1.11)
-    if (hol) { st.cls = 'is-closed is-holiday'; st.today = '휴진'; st.text = hol + ' 휴진 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = '공휴일 휴진'; st.mini = '휴진'; return st; }
+    if (hol) { st.cls = 'is-closed is-holiday'; st.today = '휴진'; st.text = hol + ' 휴진 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = hol === '임시' ? '임시 휴진' : '공휴일 휴진'; st.mini = '휴진'; return st; }
     if (s.length) st.today = fmt(s[0][0]) + ' – ' + fmt(s[s.length - 1][1]); else st.today = '휴진';
     for (var i = 0; i < s.length; i++) {
       if (n.min >= s[i][0] && n.min < s[i][1]) {
@@ -369,6 +370,32 @@
     var cap = new Date(pub.getTime() + 60 * 864e5);
     return { start: start, end: end > cap ? cap : end, mon: mon };
   }
+  /* 공지 제목의 'N월 … D일(~D일) 휴진'을 휴진일로 등록. 정정은 블로그 공지 제목을 고치면 다음 갱신에 반영됨
+     shortcut: 하루 종일 휴진만 읽음(오전·오후·단축 휴진, 'N일간', 월 없는 제목은 건너뜀), 반일 휴진이 생기면 확장 */
+  function addClosures(j) {
+    if (!j || !j.notices) return;
+    var one = '(?:\\d{1,2}\\s*월\\s*)?\\d{1,2}(?:\\s*일(?!간))?(?:\\s*\\([월화수목금토일]\\))?', last = '(?:\\d{1,2}\\s*월\\s*)?\\d{1,2}\\s*일(?!간)(?:\\s*\\([월화수목금토일]\\))?';
+    var re = new RegExp('(?:' + one + '\\s*(?:[~∼～–,·-]|부터|및|과|와)\\s*)*' + last + '(?!\\s*부터)(?:까지)?((?:\\s*[가-힣]+)*?)\\s*휴진(?!\\s*(?:없|취소|아님|아닙))', 'g');
+    j.notices.forEach(function (n) {
+      var pub = /^(\d{4})-(\d{2})/.exec((n && n.date) || ''), m; if (!pub || !n.title) return;
+      re.lastIndex = 0;
+      while ((m = re.exec(n.title))) {
+        if (/오전|오후|단축|부분|정상|야간/.test(m[1])) continue;
+        var before = n.title.slice(0, m.index).match(/\d{1,2}(?=\s*월)/g), mo = before ? +before.pop() : 0;
+        var tok = /(?:(\d{1,2})\s*월\s*)?(\d{1,2})(?:\s*일)?(?:\s*\([월화수목금토일]\))?\s*([~∼～–-]|부터)?/g, t, from = null;
+        var dates = m[0].slice(0, m[0].length - m[1].length);
+        while ((t = tok.exec(dates))) {
+          if (t[1]) mo = +t[1];
+          var at = new Date(Date.UTC(+pub[1] + (mo < +pub[2] - 6 ? 1 : 0), mo - 1, +t[2]));   // 12월 게시글의 '1월'은 다음 해
+          if (!mo || at.getUTCMonth() !== mo - 1) { from = null; continue; }
+          var a = from || at; from = t[3] ? at : null;
+          if (at - a > 14 * 864e5) continue;   // 2주 넘는 범위는 잘못 읽은 것으로 봄
+          for (; a <= at; a = new Date(a.getTime() + 864e5)) if (HOURS[a.getUTCDay()].length && !HOLIDAYS[ymd(a)]) HOLIDAYS[ymd(a)] = '임시';
+        }
+      }
+    });
+    paintStatus();
+  }
   function renderNotices(j) {
     if (!j || !j.notices) return;
     var now = new Date(), live = [];
@@ -398,9 +425,9 @@
     }
   }
   (function () {
-    var data = $('#feedData'); if (!data) return;
-    try { renderNotices(JSON.parse(data.textContent)); } catch (e) { }
-    if (location.protocol.indexOf('http') === 0) fetch('assets/blog-feed.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(renderNotices).catch(function () { });
+    var data = $('#feedData'), use = function (j) { addClosures(j); if (data) renderNotices(j); };   // 휴진일은 모든 페이지, 공지 띠는 메인만
+    if (data) try { use(JSON.parse(data.textContent)); } catch (e) { }
+    if (location.protocol.indexOf('http') === 0) fetch('assets/blog-feed.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(use).catch(function () { });
   })();
 
   /* ---------- Gallery filter + lightbox ---------- */
