@@ -27,6 +27,8 @@
     '2027-10-09': '한글날', '2027-10-11': '대체공휴일', '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
     '2027-01-02': '임시'   // 1월 진료 공지(224528279395)
   };
+  var AUTO = {};   // 블로그 공지로 읽은 휴진: 날짜 → 그날 남는 진료시간([] = 종일 휴진). addClosures가 채움
+  function slotsOn(date, day) { return HOLIDAYS[date] ? [] : AUTO[date] || HOURS[day]; }
   function ymd(d) { return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
   function seoulDate(offsetDays) { var t = new Date(Date.now() + 9 * 3600e3 + (offsetDays || 0) * 864e5); return ymd(t); }
   function seoulNow() {
@@ -38,7 +40,7 @@
   function fmt(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
   function nextOpen(day, min) {
     for (var i = 0; i < 14; i++) {
-      var dd = (day + i) % 7, slots = HOLIDAYS[seoulDate(i)] ? [] : HOURS[dd];
+      var dd = (day + i) % 7, slots = slotsOn(seoulDate(i), dd);
       for (var j = 0; j < slots.length; j++) {
         if (i > 0 || slots[j][0] > min) {
           var label = i === 0 ? '오늘' : i === 1 ? '내일' : ['일', '월', '화', '수', '목', '금', '토'][dd] + '요일';
@@ -49,7 +51,7 @@
     return '';
   }
   function status() {
-    var n = seoulNow(), hol = HOLIDAYS[seoulDate(0)], s = hol ? [] : HOURS[n.day], st = { cls: 'is-closed', text: '', short: '', mini: '', today: '' };   // mini: 모바일 하단 메뉴용 짧은 표기(v1.11)
+    var n = seoulNow(), today = seoulDate(0), s = slotsOn(today, n.day), hol = HOLIDAYS[today] || (AUTO[today] && !s.length ? '임시' : ''), st = { cls: 'is-closed', text: '', short: '', mini: '', today: '' };   // mini: 모바일 하단 메뉴용 짧은 표기(v1.11)
     if (hol) { st.cls = 'is-closed is-holiday'; st.today = '휴진'; st.text = hol + ' 휴진 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = hol === '임시' ? '임시 휴진' : '공휴일 휴진'; st.mini = '휴진'; return st; }
     if (s.length) st.today = fmt(s[0][0]) + ' – ' + fmt(s[s.length - 1][1]); else st.today = '휴진';
     for (var i = 0; i < s.length; i++) {
@@ -63,8 +65,9 @@
     if (s.length > 1 && n.min >= s[0][1] && n.min < s[1][0]) {
       st.cls = 'is-break'; st.text = '점심시간 · ' + fmt(s[1][0]) + ' 진료 재개'; st.short = '점심시간'; st.mini = '점심시간'; return st;
     }
-    st.text = '진료 시간 외 · ' + nextOpen(n.day, n.min) + ' 진료'; st.short = '진료 시간 외';
-    st.mini = !s.length ? '휴진' : n.min < s[0][0] ? '진료 전' : '진료 마감';
+    var half = !AUTO[today] ? '' : s[0][0] >= 720 ? (n.min < s[0][0] ? '오전 휴진' : '') : n.min >= s[0][1] ? '오후 휴진' : '';
+    st.short = half || '진료 시간 외'; st.text = st.short + ' · ' + nextOpen(n.day, n.min) + ' 진료';
+    st.mini = half || (!s.length ? '휴진' : n.min < s[0][0] ? '진료 전' : '진료 마감');
     return st;
   }
   function paintStatus() {
@@ -370,17 +373,20 @@
     var cap = new Date(pub.getTime() + 60 * 864e5);
     return { start: start, end: end > cap ? cap : end, mon: mon };
   }
-  /* 공지 제목의 'N월 … D일(~D일) 휴진'을 휴진일로 등록. 정정은 블로그 공지 제목을 고치면 다음 갱신에 반영됨
-     shortcut: 하루 종일 휴진만 읽음(오전·오후·단축 휴진, 'N일간', 월 없는 제목은 건너뜀), 반일 휴진이 생기면 확장 */
+  /* 공지 제목의 'N월 … D일(~D일) (오전|오후) 휴진'을 휴진으로 등록. 정정은 블로그 공지 제목을 고치면 다음 갱신에 반영됨
+     shortcut: 단축 진료·'N일간'·월 없는 제목은 건너뜀, 점심시간 없이 이어지는 진료시간은 오전·오후를 나누지 못함, 그런 병원이 생기면 확장 */
   function addClosures(j) {
     if (!j || !j.notices) return;
+    AUTO = {};   // 페이지에 박힌 옛 공지 대신 새로 받은 공지로 다시 계산
     var one = '(?:\\d{1,2}\\s*월\\s*)?\\d{1,2}(?:\\s*일(?!간))?(?:\\s*\\([월화수목금토일]\\))?', last = '(?:\\d{1,2}\\s*월\\s*)?\\d{1,2}\\s*일(?!간)(?:\\s*\\([월화수목금토일]\\))?';
-    var re = new RegExp('(?:' + one + '\\s*(?:[~∼～–,·-]|부터|및|과|와)\\s*)*' + last + '(?!\\s*부터)(?:까지)?((?:\\s*[가-힣]+)*?)\\s*휴진(?!\\s*(?:없|취소|아님|아닙))', 'g');
+    var re = new RegExp('(?:' + one + '\\s*(?:[~∼～–,·-]|부터|및|과|와)\\s*)*' + last + '(?!\\s*부터)(?:까지)?((?:\\s*오[전후][은는만]?\\s*(?:정상\\s*)?진료\\s*[,·/])?(?:\\s*[가-힣]+)*?)\\s*휴진(?!\\s*(?:없|취소|아님|아닙))', 'g');
     j.notices.forEach(function (n) {
       var pub = /^(\d{4})-(\d{2})/.exec((n && n.date) || ''), m; if (!pub || !n.title) return;
       re.lastIndex = 0;
       while ((m = re.exec(n.title))) {
-        if (/오전|오후|단축|부분|정상|야간/.test(m[1])) continue;
+        var half = (/(오전|오후)\s*(?:진료|임시)?[은는만]?$/.exec(m[1]) || /^\s*\(\s*(오전|오후)\s*\)/.exec(n.title.slice(re.lastIndex)) || [])[1];
+        var rest = half ? m[1].replace(new RegExp(half + '\\s*(?:진료|임시)?[은는만]?$'), '').replace(/오[전후][은는만]?\s*(?:정상\s*)?진료/, '') : m[1];
+        if (/오전|오후|단축|부분|정상|야간|점심/.test(rest)) continue;
         var before = n.title.slice(0, m.index).match(/\d{1,2}(?=\s*월)/g), mo = before ? +before.pop() : 0;
         var tok = /(?:(\d{1,2})\s*월\s*)?(\d{1,2})(?:\s*일)?(?:\s*\([월화수목금토일]\))?\s*([~∼～–-]|부터)?/g, t, from = null;
         var dates = m[0].slice(0, m[0].length - m[1].length);
@@ -390,7 +396,10 @@
           if (!mo || at.getUTCMonth() !== mo - 1) { from = null; continue; }
           var a = from || at; from = t[3] ? at : null;
           if (at - a > 14 * 864e5) continue;   // 2주 넘는 범위는 잘못 읽은 것으로 봄
-          for (; a <= at; a = new Date(a.getTime() + 864e5)) if (HOURS[a.getUTCDay()].length && !HOLIDAYS[ymd(a)]) HOLIDAYS[ymd(a)] = '임시';
+          for (; a <= at; a = new Date(a.getTime() + 864e5)) {
+            var had = slotsOn(ymd(a), a.getUTCDay()), left = had.filter(function (x) { return half === '오전' ? x[1] > 840 : half === '오후' && x[0] < 720; });
+            if (left.length < had.length) AUTO[ymd(a)] = left;   // 정기 휴진·공휴일은 그대로 둠
+          }
         }
       }
     });
