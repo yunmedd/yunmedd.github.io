@@ -305,7 +305,7 @@
     var posts = j.posts.filter(function (p) { return URL_RE.test(p.url || ''); });
     var withT = posts.filter(function (p) { return THUMB_RE.test(p.thumb || ''); }), top = [];
     if (insGrid && withT.length >= 3) {
-      top = withT.slice(0, 3);
+      top = withT.slice(0, 4);
       var have = $$('a', insGrid).map(function (a) { return a.getAttribute('href'); }).join('|');
       if (have !== top.map(function (p) { return p.url; }).join('|')) insGrid.innerHTML = top.map(function (p) {
         return '<a class="icard bcard in" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer"><div class="icard-vis ph"><img src="' + p.thumb + '" alt="" width="480" height="480" loading="lazy" decoding="async"></div><div class="icard-body"><small>' + esc(ddot(p.date)) + (p.cat ? ' · ' + esc(p.cat) : '') + '</small><h3>' + esc(ctitle(p.title)) + '</h3><span class="link-arrow">블로그에서 읽기' + ARW + '</span></div></a>';
