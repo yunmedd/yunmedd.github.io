@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-27T23:45:34+00:00",
+  "updatedAt": "2026-12-28T06:08:19+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -29,6 +29,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "대상포진 물집은 나았는데 통증은 언제까지 가나요? 석 달, 여섯 달 뒤 남는 비율 죽전동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224533311348",
+      "date": "2026-12-28",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224533311348-5905a130.webp"
+    },
     {
       "title": "엄지발가락이 붓고 아팠는데 요산은 정상, 통풍이 아닌가요? 내당동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224529678045",
@@ -105,13 +112,6 @@
       "date": "2026-12-07",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224507156255-ca3518ae.webp"
-    },
-    {
-      "title": "내당동내과 가만히 있어도 두근거리는데 갑상선 기능항진증일까요? 잘 먹는데 살이 빠질 때 TSH 검사 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224504069337",
-      "date": "2026-12-04",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224504069337-78aec383.webp"
     }
   ]
 }
