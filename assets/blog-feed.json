@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-29T01:47:12+00:00",
+  "updatedAt": "2026-12-29T09:26:02+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -29,6 +29,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "요로결석 크기가 5mm인데 저절로 빠질까요? 걸린 자리로 갈리는 자연배출 감삼동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224534808247",
+      "date": "2026-12-29",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224534808247-c52f64c7.webp"
+    },
     {
       "title": "코피가 자주 나는데 혈압 때문일까요? 앞쪽 코피와 뒤쪽 코피 구별하는 법 대구 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224533664110",
@@ -105,13 +112,6 @@
       "date": "2026-12-14",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224515669479-a377e9c4.webp"
-    },
-    {
-      "title": "성당동내과 분변잠혈검사 양성이면 대장내시경 꼭 받아야 하나요? 다음 해 1월 말까지 이어지는 2차 검사 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224511364206",
-      "date": "2026-12-10",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224511364206-fc857250.webp"
     }
   ]
 }
