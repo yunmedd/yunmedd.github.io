@@ -1,7 +1,21 @@
 {
- "updatedAt": "2026-12-28T06:33:15+00:00",
+ "updatedAt": "2026-12-29T03:42:57+00:00",
  "handle": "yunmedd",
  "posts": [
+  {
+   "id": "18158991109558346",
+   "url": "https://www.instagram.com/reel/DhfVlflgKj_/",
+   "alt": "프로필 사진에서 똑띠냥이 뛰어나왔어요 🐾",
+   "img": "assets/ig/18158991109558346.webp",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "17996646617862953",
+   "url": "https://www.instagram.com/reel/Dhe882blWC6/",
+   "alt": "코피가 날 때, 고개를 뒤로 젖히는 게 맞을까요?",
+   "img": "assets/ig/17996646617862953.webp",
+   "date": "2026-12-28"
+  },
   {
    "id": "17964990687297643",
    "url": "https://www.instagram.com/reel/DhewV-lCb6i/",
@@ -22,20 +36,6 @@
    "alt": "옆구리가 따끔따끔한데, 담 걸린 걸까요?",
    "img": "assets/ig/18381293305213591.webp",
    "date": "2026-12-28"
-  },
-  {
-   "id": "18196349269413802",
-   "url": "https://www.instagram.com/reel/DhZdnQJDl4i/",
-   "alt": "귤 먹고 노래진 손, 황달일까요?",
-   "img": "assets/ig/18196349269413802.webp",
-   "date": "2026-12-26"
-  },
-  {
-   "id": "18138529549708587",
-   "url": "https://www.instagram.com/reel/DhZSPYQgkYx/",
-   "alt": "소변에 거품, 콩팥이 나빠진 걸까요?",
-   "img": "assets/ig/18138529549708587.webp",
-   "date": "2026-12-26"
   }
  ]
 }
