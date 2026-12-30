@@ -1114,30 +1114,25 @@ body{background:var(--paper)}
   .igplay svg{width:16px}
 }
 
-/* 소개영상 — 병원소개 첫 문장 아래 */
+/* 소개영상 — 병원소개 첫 문장 아래. 자막을 가리지 않게 버튼은 영상 밖에 둠 */
 .film{margin:clamp(44px,5vw,72px) 0 0}
 .film-box{position:relative;aspect-ratio:16/9;border-radius:var(--r-xl);overflow:hidden;background:#0f141c;box-shadow:var(--sh-3)}
 .film-box img,.film-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film-ui{position:absolute;top:20px;right:20px;display:flex;gap:8px}
-.film-ui[hidden]{display:none}
-.film-ui button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;min-width:48px;border-radius:999px;background:rgba(253,251,248,.94);color:var(--g900);font-size:15.5px;font-weight:650;box-shadow:0 2px 10px rgba(0,0,0,.28);transition:background-color .3s}
-.film-ui button:hover{background:#fff}
+.film-box video:not([controls]){cursor:pointer}
+.film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:18px}
+.film figcaption strong{color:var(--ink);font-size:18px;letter-spacing:-.03em}
+.film figcaption>span{color:var(--g600);font-size:14px}
+.film-ui{display:flex;gap:8px;margin-left:auto}
+.film-ui button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;min-width:48px;border-radius:999px;background:#fff;border:1px solid var(--line-2);color:var(--g900);font-size:15.5px;font-weight:650;transition:border-color .3s}
+.film-ui button:hover{border-color:var(--g600)}
 .film-ui svg{width:20px;height:20px;flex:none}
 .film-sound{padding:0 20px 0 16px}
 .film .i-pa,.film.playing .i-pl{display:none}
 .film.playing .i-pa{display:block}
 .no-js .film-ui{display:none}
-.film figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:18px}
-.film figcaption strong{color:var(--ink);font-size:18px;letter-spacing:-.03em}
-.film figcaption span{color:var(--g600);font-size:14px}
 .film+.about-grid{margin-top:clamp(36px,4vw,56px)}
 @media (max-width:620px){
   .film-box{aspect-ratio:4/5;border-radius:var(--r-lg)}
-  .film-ui{top:12px;right:12px;gap:6px}
-  .film-ui button{height:44px;min-width:44px;font-size:14.5px}
-  .film-sound{padding:0 15px 0 12px}
-}
-@media (max-width:380px){
-  .film-ui{bottom:12px;flex-direction:column-reverse;justify-content:space-between;align-items:flex-end;pointer-events:none}
-  .film-ui button{pointer-events:auto}
+  .film figcaption{margin-top:14px}
+  .film-ui{order:-1;width:100%;margin:0 0 10px}
 }

@@ -494,18 +494,25 @@
   /* ---------- 소개영상: 화면에 들어오면 소리 없이 한 번, 버튼을 누르면 처음부터 소리와 함께 ---------- */
   var film = $('#film');
   if (film) {
-    var fv = $('video', film), ui = $('.film-ui', film), fp = $('.film-pause', film), fs = $('.film-sound', film);
-    var auto = !reduce && !(navigator.connection || {}).saveData, away = false;
+    var fv = $('video', film), fp = $('.film-pause', film), fs = $('.film-sound', film);
+    var auto = !reduce && !(navigator.connection || {}).saveData, away = false, heard = false;
     if (w.matchMedia('(max-width:620px)').matches) fv.src = fv.getAttribute('data-m');
     fv.controls = false; fv.muted = true;
     var play = function () { var p = fv.play(); if (p) p.catch(function () { }); };
-    var sync = function () { film.classList.toggle('playing', !fv.paused); fp.setAttribute('aria-label', fv.paused ? '영상 재생' : '영상 멈춤'); };
-    ['play', 'pause'].forEach(function (n) { fv.addEventListener(n, sync); });
-    fv.addEventListener('ended', function () { fv.controls = false; ui.hidden = false; $('span', fs).textContent = '다시 보기'; });
-    fp.addEventListener('click', function () { auto = false; if (fv.paused) play(); else fv.pause(); });
-    fs.addEventListener('click', function () { auto = false; fv.muted = false; fv.currentTime = 0; fv.controls = true; ui.hidden = true; fv.focus(); play(); });
+    var toggle = function () { auto = false; if (fv.paused) play(); else fv.pause(); };
+    var sync = function () {
+      film.classList.toggle('playing', !fv.paused); fp.setAttribute('aria-label', fv.paused ? '영상 재생' : '영상 멈춤');
+      $('span', fs).textContent = fv.ended ? '다시 보기' : !fv.muted ? '소리 끄기' : heard ? '소리 켜기' : '소리 켜고 보기';
+    };
+    ['play', 'pause', 'ended', 'volumechange'].forEach(function (n) { fv.addEventListener(n, sync); });
+    fp.addEventListener('click', toggle); fv.addEventListener('click', toggle);
+    fs.addEventListener('click', function () {
+      auto = false;
+      if (!fv.muted && !fv.ended) { fv.muted = true; return; }
+      if (!heard || fv.ended) fv.currentTime = 0;
+      heard = true; fv.muted = false; play();
+    });
     if ('IntersectionObserver' in w) new IntersectionObserver(function (es) {
-      if (d.fullscreenElement || fv.webkitDisplayingFullscreen) return;
       if (es[es.length - 1].isIntersecting) { if ((auto || away) && !fv.ended) play(); away = false; }
       else if (!fv.paused) { away = true; fv.pause(); }
     }, { threshold: 0.5 }).observe($('.film-box', film));
