@@ -1,7 +1,21 @@
 {
- "updatedAt": "2026-12-30T01:53:31+00:00",
+ "updatedAt": "2026-12-31T01:44:09+00:00",
  "handle": "yunmedd",
  "posts": [
+  {
+   "id": "18102063338693000",
+   "url": "https://www.instagram.com/reel/Dhjwxtlgo2y/",
+   "alt": "알 배겼는데, 운동으로 풀어야 할까요?",
+   "img": "assets/ig/18102063338693000.webp",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "17927169135463141",
+   "url": "https://www.instagram.com/reel/DhjlVKNioyh/",
+   "alt": "술도 안 마시는데, 왜 지방간일까요?",
+   "img": "assets/ig/17927169135463141.webp",
+   "date": "2026-12-30"
+  },
   {
    "id": "18162251437610292",
    "url": "https://www.instagram.com/reel/DhiTs7dDPur/",
@@ -22,20 +36,6 @@
    "alt": "결석엔 맥주가 약이라던데, 마셔도 될까요?",
    "img": "assets/ig/18344089591302745.webp",
    "date": "2026-12-29"
-  },
-  {
-   "id": "17928364248223152",
-   "url": "https://www.instagram.com/reel/DhhVIzCDtX6/",
-   "alt": "콧물이 누레졌는데, 항생제를 먹어야 할까요?",
-   "img": "assets/ig/17928364248223152.webp",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "18158991109558346",
-   "url": "https://www.instagram.com/reel/DhfVlflgKj_/",
-   "alt": "프로필 사진에서 똑띠냥이 뛰어나왔어요 🐾",
-   "img": "assets/ig/18158991109558346.webp",
-   "date": "2026-12-28"
   }
  ]
 }
