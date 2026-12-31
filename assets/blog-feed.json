@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2026-12-31T02:34:18+00:00",
+  "updatedAt": "2026-12-31T10:39:38+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -21,14 +21,16 @@
       "title": "10월 진료안내 대구 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224426917892",
       "date": "2026-09-30"
-    },
-    {
-      "title": "9월 진료안내",
-      "url": "https://blog.naver.com/yunmedd/224415131594",
-      "date": "2026-09-17"
     }
   ],
   "posts": [
+    {
+      "title": "손톱 세로줄, 영양제 먹으면 없어지나요? 피검사 전에 볼 비오틴 함량 내당동 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224537570320",
+      "date": "2026-12-31",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224537570320-a7e75961.webp"
+    },
     {
       "title": "운동 뒤 콜라색 소변, 맑아지면 병원 안 가도 되나요? 횡문근융해증 검사 성당동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224536174799",
@@ -105,13 +107,6 @@
       "date": "2026-12-22",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224526703784-0b09b94f.webp"
-    },
-    {
-      "title": "감삼동내과 노로바이러스 나으면 바로 출근·등원해도 되나요? 증상이 멈춘 시각부터 48시간 세는 법 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224517180838",
-      "date": "2026-12-15",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224517180838-e3645f14.webp"
     }
   ]
 }
