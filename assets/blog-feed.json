@@ -1,6 +1,6 @@
 {
   "source": "rss.blog.naver.com/yunmedd.xml",
-  "updatedAt": "2027-01-01T00:23:12+00:00",
+  "updatedAt": "2027-01-01T08:08:03+00:00",
   "notices": [
     {
       "title": "2027년 1월 진료일정 안내, 1일~3일 휴진과 연휴 전 약 챙기기 두류동 윤형진내과",
@@ -24,6 +24,13 @@
     }
   ],
   "posts": [
+    {
+      "title": "밤에 소변 자주 마려운데 방광이 약해진 걸까요? 양을 재서 찾는 야간뇨 원인 달서구 윤형진내과",
+      "url": "https://blog.naver.com/yunmedd/224538957193",
+      "date": "2027-01-01",
+      "cat": "건강칼럼",
+      "thumb": "assets/blog-thumbs/224538957193-4b53e824.webp"
+    },
     {
       "title": "손톱 세로줄, 영양제 먹으면 없어지나요? 피검사 전에 볼 비오틴 함량 내당동 윤형진내과",
       "url": "https://blog.naver.com/yunmedd/224537570320",
@@ -100,13 +107,6 @@
       "date": "2026-12-23",
       "cat": "건강칼럼",
       "thumb": "assets/blog-thumbs/224528197552-29e002c2.webp"
-    },
-    {
-      "title": "담낭용종 5mm 나왔는데 수술해야 하나요? 크기별로 다시 볼 시기 두류동 윤형진내과",
-      "url": "https://blog.naver.com/yunmedd/224526703784",
-      "date": "2026-12-22",
-      "cat": "건강칼럼",
-      "thumb": "assets/blog-thumbs/224526703784-0b09b94f.webp"
     }
   ]
 }
