@@ -1,7 +1,21 @@
 {
- "updatedAt": "2027-01-01T01:54:58+00:00",
+ "updatedAt": "2027-01-02T01:59:14+00:00",
  "handle": "yunmedd",
  "posts": [
+  {
+   "id": "18700481272032661",
+   "url": "https://www.instagram.com/reel/Dhpqc-wnNdk/",
+   "alt": "빨개지는 얼굴, 마시다 보면 늘까요?",
+   "img": "assets/ig/18700481272032661.webp",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "18006980292042387",
+   "url": "https://www.instagram.com/reel/Dhpp26Ljy4v/",
+   "alt": "자다가 움찔, 다 이유가 있어요",
+   "img": "assets/ig/18006980292042387.webp",
+   "date": "2027-01-01"
+  },
   {
    "id": "17889096192529139",
    "url": "https://www.instagram.com/reel/DhmVji8gmti/",
@@ -22,20 +36,6 @@
    "alt": "알 배겼는데, 운동으로 풀어야 할까요?",
    "img": "assets/ig/18102063338693000.webp",
    "date": "2026-12-30"
-  },
-  {
-   "id": "17927169135463141",
-   "url": "https://www.instagram.com/reel/DhjlVKNioyh/",
-   "alt": "술도 안 마시는데, 왜 지방간일까요?",
-   "img": "assets/ig/17927169135463141.webp",
-   "date": "2026-12-30"
-  },
-  {
-   "id": "18162251437610292",
-   "url": "https://www.instagram.com/reel/DhiTs7dDPur/",
-   "alt": "첫 환자가 오기 전, 병원은 무엇을 하고 있을까요?",
-   "img": "assets/ig/18162251437610292.webp",
-   "date": "2026-12-29"
   }
  ]
 }
